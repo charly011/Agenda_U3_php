@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -308,6 +307,10 @@ $resultado = $stmt->get_result();
         <div class="logo">Agenda<span>Web</span></div>
 
         <div class="acciones-header">
+
+            <a href="explorar.php" class="btn-cerrar-sesion">
+                Explorar
+            </a>
 
             <a href="p1.php" class="btn-agregar">
                 <span class="icono">+</span>
