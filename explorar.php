@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/partes/sesion.php';   // página: sin sesión → login
+require __DIR__ . '/partes/sesion.php';+
 requiere_login();
 
 function e(?string $texto): string
