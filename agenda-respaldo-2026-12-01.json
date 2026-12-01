@@ -1,0 +1,23 @@
+{
+    "app": "AgendaWeb",
+    "version": 1,
+    "exportado": "2026-12-01T23:47:32+00:00",
+    "usuario": "charly",
+    "total": 2,
+    "eventos": [
+        {
+            "titulo": "juan1",
+            "fecha": "2026-10-27",
+            "hora": "20:57",
+            "categoria": "Personal",
+            "descripcion": "kjrnfiefi"
+        },
+        {
+            "titulo": "few",
+            "fecha": "2026-10-28",
+            "hora": "21:52",
+            "categoria": "Personal",
+            "descripcion": "jhbcweygfiebfbei elkfhukweh"
+        }
+    ]
+}

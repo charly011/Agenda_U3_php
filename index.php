@@ -242,6 +242,39 @@ $resultado = $stmt->get_result();
             background: #d3e8e1;
         }
 
+        /* Tarjeta de respaldo JSON */
+        .respaldo {
+            max-width: 460px;
+            margin: 40px 0 8px;
+            padding: 24px;
+            background: #fff;
+            border: 1px solid #e5f1ed;
+            border-radius: 14px;
+        }
+
+        .respaldo h2 {
+            margin: 0 0 12px;
+            font-family: var(--titulo);
+            font-size: 22px;
+            color: var(--texto-principal);
+        }
+
+        .respaldo p {
+            margin: 0 0 20px;
+            line-height: 1.6;
+            color: var(--texto-secundario);
+        }
+
+        .respaldo-acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .respaldo-acciones form {
+            margin: 0;
+        }
+
         @media (max-width: 600px) {
             .filtros {
                 grid-template-columns: 1fr;
@@ -300,6 +333,24 @@ $resultado = $stmt->get_result();
             <button type="button" onclick="cerrarMensaje()">×</button>
         </div>
 
+    <?php endif; ?>
+
+    <?php
+    $flashImport = $_SESSION['flash_import'] ?? null;
+    unset($_SESSION['flash_import']);
+    if (empty($_SESSION['csrf'])) {
+        $_SESSION['csrf'] = bin2hex(random_bytes(32));
+    }
+    ?>
+    <?php if ($flashImport): ?>
+        <div class="mensaje-flotante <?= $flashImport['tipo'] === 'exito' ? 'mensaje-exito' : 'mensaje-error' ?>">
+            <span class="icono-mensaje"><?= $flashImport['tipo'] === 'exito' ? '✓' : '!' ?></span>
+            <div>
+                <strong><?= htmlspecialchars($flashImport['titulo'], ENT_QUOTES, 'UTF-8') ?></strong>
+                <p><?= htmlspecialchars($flashImport['texto'], ENT_QUOTES, 'UTF-8') ?></p>
+            </div>
+            <button type="button" onclick="cerrarMensaje()">×</button>
+        </div>
     <?php endif; ?>
 
     <header class="header">
@@ -545,6 +596,24 @@ $resultado = $stmt->get_result();
 
             </div>
 
+            <section class="respaldo" aria-labelledby="titulo-respaldo">
+                <h2 id="titulo-respaldo">Respaldo JSON</h2>
+                <p>
+                    Descarga tus eventos en un archivo JSON o importa un respaldo
+                    para reemplazar los eventos actuales de tu cuenta.
+                </p>
+
+                <div class="respaldo-acciones">
+                    <a href="exportar.php" class="btn-buscar">Exportar JSON</a>
+
+                    <form action="importar.php" method="POST" enctype="multipart/form-data" id="form-importar">
+                        <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf'], ENT_QUOTES, 'UTF-8') ?>">
+                        <input type="file" name="respaldo" id="archivo-respaldo" accept=".json,application/json" hidden>
+                        <button type="button" class="btn-limpiar-filtros" id="btn-importar">Importar JSON</button>
+                    </form>
+                </div>
+            </section>
+
         </section>
     </main>
 
@@ -564,6 +633,22 @@ $resultado = $stmt->get_result();
         }
 
         setTimeout(cerrarMensaje, 4000);
+
+        // Importar: elegir archivo, confirmar y enviar
+        const btnImportar = document.getElementById("btn-importar");
+        const archivoRespaldo = document.getElementById("archivo-respaldo");
+
+        btnImportar.addEventListener("click", () => archivoRespaldo.click());
+
+        archivoRespaldo.addEventListener("change", () => {
+            if (!archivoRespaldo.files.length) return;
+
+            if (confirm("Se reemplazarán TODOS tus eventos actuales con los del archivo. ¿Deseas continuar?")) {
+                document.getElementById("form-importar").submit();
+            } else {
+                archivoRespaldo.value = "";
+            }
+        });
     </script>
 
 </body>
